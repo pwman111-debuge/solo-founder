@@ -1,12 +1,12 @@
 ---
 name: checkup-post
-description: 검진 해석 블로그(checkupdoctor.tistory.com)에 글 1편을 작성·발행하고 쿠팡파트너스 링크 삽입, 스레드·링크드인 공유까지 Claude in Chrome으로 처리한다. 황원장님이 "검진 글 써줘", "검진 블로그 발행", "/checkup-post" 등을 말할 때 사용.
+description: 검진 해석 블로그(checkupdoctor.tistory.com)에 글 1편을 작성·발행하고 쿠팡파트너스 링크 삽입, 스레드·링크드인 공유까지 Claude in Chrome으로 처리한다. 황원장님이 "블로그 글 작성하자", "검진 글 써줘", "/checkup-post" 등을 말할 때 사용.
 ---
 
 # 검진 해석 블로그 발행 (Claude in Chrome)
 
 대상: https://checkupdoctor.tistory.com (황원장의 검진 결과 해석실)
-작업 폴더: `checkup-blog/` (keywords.csv, post_log.csv, template.html, drafts/)
+작업 폴더(절대경로): `C:\Users\hwang\OneDrive\바탕 화면\1인창업\checkup-blog\` (keywords.csv, post_log.csv, template.html, drafts/) — 어느 폴더에서 실행하든 이 경로를 사용
 
 모든 브라우저 작업은 **Claude in Chrome**(`mcp__claude-in-chrome__*`)으로 한다. Python/Playwright 파이프라인(`tistory-automation/`)은 doctorhwang 전용이며 여기서 쓰지 않는다.
 
@@ -64,7 +64,7 @@ description: 검진 해석 블로그(checkupdoctor.tistory.com)에 글 1편을 �
 ## 7. 기록·마무리
 - `post_log.csv`에 한 줄 추가: date,keyword,title,post_url,coupang_url,threads(✓/✗),linkedin(✓/✗)
 - `keywords.csv` 해당 행 used=True.
-- 사용한 탭 닫기. 1인창업 폴더 git commit → push (`solo-founder` repo).
+- 사용한 탭 닫기. `C:\Users\hwang\OneDrive\바탕 화면\1인창업` 에서 git commit → push (`solo-founder` repo).
 - 황원장님께 발행 URL과 채널별 결과를 2~3줄로 보고 (발행 후 보고, 사전 확인 없음).
 
 ## 주의
