@@ -34,7 +34,7 @@ description: 검진 해석 블로그(checkupdoctor.tistory.com)에 글 1편을 �
 2. 상품 카드: `.product-item` (쿠팡랭킹순). 상위 3개 중 글 주제에 맞는 것 1개를 골라 `javascript_tool`로 `item.querySelector('.btn-generate-link').click()`.
 3. 링크생성 페이지로 이동함. URL 해시에 `product[title]`, `product[image]`, `product[salesPrice]`가 들어 있으니 `decodeURIComponent(location.hash)`로 상품명·이미지·가격 확보 (javascript_tool이 쿼리스트링 반환을 막으면 get_page_text 결과 상단 URL에서 읽기).
 4. `get_page_text`로 "단축 URL" 아래 `https://link.coupang.com/a/...` 읽기.
-5. 템플릿의 쿠팡 카드 자리 채움. 고지 문구는 하단 카드에만 (쿠팡 요구 문구: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.").
+5. 템플릿의 쿠팡 카드 자리 채움. **고지 문구는 글 맨 위(필수, 쿠팡 예시 기준) + 하단 카드 위 두 곳** (쿠팡 요구 문구: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.").
 
 ## 4. 자체 검수 후 바로 발행 (원장님 검수 없음 — 2026-12-12 원장님 결정)
 원장님은 완전 자동화를 원하며 발행·SNS 공유를 사전 승인했다. 묻지 말고 진행하되, 발행 전 아래를 스스로 점검한다:
@@ -54,13 +54,18 @@ description: 검진 해석 블로그(checkupdoctor.tistory.com)에 글 1편을 �
    반환 길이가 원본의 60% 이상인지 확인 (미달 시 재시도).
 4. 카테고리 선택 — keywords.csv `group` → 카테고리: 간→간수치, 지질→콜레스테롤·중성지방, 혈당→혈당·당화혈색소, 신장→신장·요산, 소변→소변검사, 갑상선→갑상선, 빈혈/혈액→빈혈·혈액검사, 혈압/체성분/영양/감염/심장→혈압·비만(또는 가장 가까운 것), 내시경→내시경, 초음파/영상→초음파·영상검사, 골밀도→골밀도, 암표지자→암표지자, 총론→검진 결과지 보는 법.
 5. 태그: 키워드 관련 5~8개.
-6. "완료"(`#publish-layer-btn`) → 공개 설정 "공개" → "발행"(`#publish-btn`).
-7. https://checkupdoctor.tistory.com/rss 또는 글 관리에서 새 글 URL 확인.
+6. "완료"(`#publish-layer-btn`) → 발행 레이어 기본값이 **비공개**이므로 반드시 "공개" 라디오 클릭 → "공개 발행" 클릭.
+   - 제목은 `#post-title-inp`(textarea)에 native value setter + input 이벤트로 넣으면 안정적.
+   - 카테고리: 좌상단 "카테고리" 드롭다운 클릭 후 항목 클릭. 태그: `태그입력` 칸에 입력 후 Enter 반복.
+7. 블로그 홈(https://checkupdoctor.tistory.com/)에서 `/entry/` 링크를 읽어 실제 URL 확인 (슬러그에 '·' 등 특수문자가 남으므로 추측 금지). SNS에는 퍼센트 인코딩된 URL 사용.
 
 ## 6. SNS 공유 (Chrome)
-- **스레드**: https://www.threads.com/ → "새로운 소식이 있나요?" 입력창 → 요약문 + 줄바꿈 + 글 URL → "게시".
-- **링크드인**: https://www.linkedin.com/feed/ → "글 올리기" → 요약문 + `🔗 글 URL` + `#건강검진 #내과의사 #검진결과` → "게시".
+- **스레드**(@plenet2026): https://www.threads.com/ → 상단 작성칸 클릭 → 모달 입력창에 요약문 + 글 URL 입력 → 링크 미리보기가 붙으며 "게시" 버튼 위치가 아래로 이동하니 스크린샷으로 위치 재확인 후 클릭 → 프로필에서 게시 확인.
+- **링크드인**: https://www.linkedin.com/feed/ → "글 올리기" → 모달의 "생각 나누기" 문구 위치를 **직접 클릭해야** 입력됨(포커스 없이 type하면 무시됨) → 요약문 + `🔗 글 URL` + 해시태그 → "게시물" → 하단 "올렸습니다" 토스트 확인.
 - 게시 전 입력 내용 스크린샷 확인. 실패하면 해당 채널 ✗ 기록 후 계속.
+
+## 6-1. 쿠팡 최종승인용 스크린샷 (새 사이트 첫 글일 때만)
+- 글 상단(고지 문구) 스크린샷 + 쿠팡 카드 부분 스크린샷을 PIL로 세로로 붙이고 사이에 ⋮ 표시 → `checkup-blog/screenshots/`에 저장 → 쿠팡파트너스 내 정보(#affiliate/profile)에서 해당 사이트 행의 file input에 업로드. 약관 확인 체크·저장은 원장님 확인 후.
 
 ## 7. 기록·마무리
 - `post_log.csv`에 한 줄 추가: date,keyword,title,post_url,coupang_url,threads(✓/✗),linkedin(✓/✗)
