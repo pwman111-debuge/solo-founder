@@ -14,6 +14,13 @@
 - 수익 구조: 애드센스 + 쿠팡파트너스 영양제 제휴
 - 목표: **12개월 내 월 1,000만원**
 
+### 검진 해석 블로그 (2026-12-12 개설)
+- **checkupdoctor.tistory.com** — 황원장의 검진 결과 해석실 (닉네임: 검진해석 황원장)
+- 검진·혈액검사 수치 구간별 해석, 오래 살아남는 글 위주. 하루 1편, 원장님 검수 후 발행
+- 전 과정 Claude in Chrome으로 처리 → 스킬 `.claude/skills/checkup-post/SKILL.md`, 데이터 `checkup-blog/`
+- 애드센스 미신청 (글 20~30편 후 신청), 쿠팡파트너스 링크는 파트너스 사이트에서 Chrome으로 생성
+- 증시키워드분석(stockkeyword) 블로그는 2026-12-12 폐쇄
+
 ### 핵심 자산
 - doctorhwang.tistory.com — 애드센스 승인 완료, 222편+ 누적, 의사 신뢰도 (E-E-A-T)
 - tistory-automation 파이프라인 — 키워드 선택 → 글 생성 → 티스토리 발행 → Threads/LinkedIn 동시 발행

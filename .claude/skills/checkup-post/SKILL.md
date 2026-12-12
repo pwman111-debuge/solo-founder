@@ -1,0 +1,69 @@
+---
+name: checkup-post
+description: 검진 해석 블로그(checkupdoctor.tistory.com)에 글 1편을 작성·발행하고 쿠팡파트너스 링크 삽입, 스레드·링크드인 공유까지 Claude in Chrome으로 처리한다. 황원장님이 "검진 글 써줘", "검진 블로그 발행", "/checkup-post" 등을 말할 때 사용.
+---
+
+# 검진 해석 블로그 발행 (Claude in Chrome)
+
+대상: https://checkupdoctor.tistory.com (황원장의 검진 결과 해석실)
+작업 폴더: `checkup-blog/` (keywords.csv, post_log.csv, template.html, drafts/)
+
+모든 브라우저 작업은 **Claude in Chrome**(`mcp__claude-in-chrome__*`)으로 한다. Python/Playwright 파이프라인(`tistory-automation/`)은 doctorhwang 전용이며 여기서 쓰지 않는다.
+
+## 0. 브라우저 준비
+1. ToolSearch 한 번으로 로드: `tabs_context_mcp, tabs_create_mcp, navigate, computer, find, read_page, get_page_text, javascript_tool, browser_batch, tabs_close_mcp`
+2. `tabs_context_mcp(createIfEmpty:true)` 호출.
+3. **크롬 확장이 연결되지 않으면**(오류·무응답 2회): Claude 데스크톱 앱의 computer use(Agent desktop)로 전환해 크롬을 직접 띄우고 같은 절차를 화면 조작으로 진행한다. 그것도 불가하면 황원장님께 크롬을 띄워 달라고 요청한다.
+4. 로그인 화면(티스토리·쿠팡·스레드·링크드인)이 나오면 비밀번호 입력/로그인 클릭은 하지 않는다. 황원장님께 직접 로그인 요청 후 대기. 캡차도 황원장님 몫.
+
+## 1. 키워드 선택
+- `checkup-blog/keywords.csv`에서 `used=False` 첫 행 (황원장님이 키워드 지정 시 그것 사용).
+- 하루 1편 원칙. 대량 발행 금지 (doctorhwang이 구글·네이버 유입 0인 교훈).
+
+## 2. 글 작성 (Claude 본인이 직접 작성)
+- `template.html` 구조를 따라 HTML로 작성, `checkup-blog/drafts/YYYYMMDD_키워드.html`에 저장.
+- 분량 2,500~3,500자. 의사 1인칭, "안녕하세요, 내과 전문의 황원장입니다."
+- **수치 구간별 해석 표 필수.** 기준치는 학회 가이드라인·국민건강보험공단 판정기준 등 공식 출처로 확인(WebSearch)하고 출처 명시. 불확실한 수치는 쓰지 말 것.
+- 제목: 실제 검색어 + 수치/상황 포함. 예) "간수치 ALT 65, 지방간일까? 구간별로 정리했습니다". '내과 의사가 알려주는' 문구 금지, 매번 다른 패턴.
+- doctorhwang 관련 질환 글이 있으면 하단에 1개 링크 (https://doctorhwang.tistory.com 에서 검색).
+- SNS 요약문도 같이 작성 (스레드용 300자 이내, 해시태그 3개).
+
+## 3. 쿠팡파트너스 링크 (Chrome)
+1. 새 탭 → https://partners.coupang.com/#affiliate/ws/link  (상품 링크 메뉴)
+2. 검색창에 keywords.csv의 `coupang_query` 입력 → 검색.
+3. 상위 상품 중 평점·리뷰 많은 것 1개 선택 → "링크 생성" → 단축 URL(`https://link.coupang.com/a/...`) 복사(`get_page_text`/`read_page`로 읽기).
+4. 상품명·이미지 URL(`read_page` 또는 `javascript_tool`로 img src)을 함께 확보.
+5. 템플릿의 쿠팡 카드 자리 채움. 고지 문구는 하단 카드에만.
+
+## 4. 원장님 검수 (필수 — 생략 금지)
+- 초안 파일 경로, 제목, 핵심 요약, 쿠팡 상품명을 채팅에 보여주고 "발행할까요? 코멘트 추가할 내용 있으면 알려주세요"라고 묻는다.
+- 원장님 코멘트는 "진료실에서 자주 받는 질문" 섹션에 반영. 승인 받은 후에만 발행.
+
+## 5. 티스토리 발행 (Chrome)
+1. https://checkupdoctor.tistory.com/manage/newpost/ 로 이동. "이어서 작성" 팝업이 뜨면 새 글로 진행(취소).
+2. 제목: `#post-title-inp` 클릭 후 입력.
+3. 본문: `javascript_tool`로
+   ```js
+   const ed = tinymce.activeEditor; ed.setContent(HTML); ed.save(); ed.getContent().length
+   ```
+   반환 길이가 원본의 60% 이상인지 확인 (미달 시 재시도).
+4. 카테고리 선택 — keywords.csv `group` → 카테고리: 간→간수치, 지질→콜레스테롤·중성지방, 혈당→혈당·당화혈색소, 신장→신장·요산, 소변→소변검사, 갑상선→갑상선, 빈혈/혈액→빈혈·혈액검사, 혈압/체성분/영양/감염/심장→혈압·비만(또는 가장 가까운 것), 내시경→내시경, 초음파/영상→초음파·영상검사, 골밀도→골밀도, 암표지자→암표지자, 총론→검진 결과지 보는 법.
+5. 태그: 키워드 관련 5~8개.
+6. "완료"(`#publish-layer-btn`) → 공개 설정 "공개" → "발행"(`#publish-btn`).
+7. https://checkupdoctor.tistory.com/rss 또는 글 관리에서 새 글 URL 확인.
+
+## 6. SNS 공유 (Chrome)
+- **스레드**: https://www.threads.com/ → "새로운 소식이 있나요?" 입력창 → 요약문 + 줄바꿈 + 글 URL → "게시".
+- **링크드인**: https://www.linkedin.com/feed/ → "글 올리기" → 요약문 + `🔗 글 URL` + `#건강검진 #내과의사 #검진결과` → "게시".
+- 게시 전 입력 내용 스크린샷 확인. 실패하면 해당 채널 ✗ 기록 후 계속.
+
+## 7. 기록·마무리
+- `post_log.csv`에 한 줄 추가: date,keyword,title,post_url,coupang_url,threads(✓/✗),linkedin(✓/✗)
+- `keywords.csv` 해당 행 used=True.
+- 사용한 탭 닫기. 1인창업 폴더 git commit → push (`solo-founder` repo).
+- 황원장님께 발행 URL과 채널별 결과를 2~3줄로 보고.
+
+## 주의
+- 한국어 파일은 PowerShell Set-Content 금지 → Write/Edit 도구 사용.
+- 쿠팡 고지 문구 누락 금지 (공정위 표시광고 지침).
+- 애드센스는 블로그 글 20~30편 쌓인 뒤 신청 (doctorhwang과 같은 애드센스 계정에 사이트 추가).
