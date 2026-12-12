@@ -13,7 +13,8 @@ description: 검진 해석 블로그(checkupdoctor.tistory.com)에 글 1편을 �
 ## 0. 브라우저 준비
 1. ToolSearch 한 번으로 로드: `tabs_context_mcp, tabs_create_mcp, navigate, computer, find, read_page, get_page_text, javascript_tool, browser_batch, tabs_close_mcp`
 2. `tabs_context_mcp(createIfEmpty:true)` 호출.
-3. **크롬 확장이 연결되지 않으면**(오류·무응답 2회): Claude 데스크톱 앱의 computer use(Agent desktop)로 전환해 크롬을 직접 띄우고 같은 절차를 화면 조작으로 진행한다. 그것도 불가하면 황원장님께 크롬을 띄워 달라고 요청한다.
+3. **크롬 확장이 연결되지 않으면**("Browser extension is not connected"): 전역 설치된 agent-desktop CLI로 크롬을 띄운다 →
+   `agent-desktop launch "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe" --activate` → 약 8초 후 `list_connected_browsers`로 연결 확인 → Claude in Chrome으로 계속. (크롬 재실행 시 티스토리 카카오 로그인이 풀릴 수 있음 → 원장님께 로그인 요청)
 4. 로그인 화면(티스토리·쿠팡·스레드·링크드인)이 나오면 비밀번호 입력/로그인 클릭은 하지 않는다. 황원장님께 직접 로그인 요청 후 대기. 캡차도 황원장님 몫.
 
 ## 1. 키워드 선택
@@ -58,6 +59,9 @@ description: 검진 해석 블로그(checkupdoctor.tistory.com)에 글 1편을 �
    - 제목은 `#post-title-inp`(textarea)에 native value setter + input 이벤트로 넣으면 안정적.
    - 카테고리: 좌상단 "카테고리" 드롭다운 클릭 후 항목 클릭. 태그: `태그입력` 칸에 입력 후 Enter 반복.
 7. 블로그 홈(https://checkupdoctor.tistory.com/)에서 `/entry/` 링크를 읽어 실제 URL 확인 (슬러그에 '·' 등 특수문자가 남으므로 추측 금지). SNS에는 퍼센트 인코딩된 URL 사용.
+
+## 5-1. 구글 색인 요청 (Chrome)
+- https://search.google.com/search-console 상단 검색창에 새 글 URL(퍼센트 인코딩) 입력 → Enter → "색인 생성 요청" → 1~2분 대기 → "색인 생성 요청됨" 확인. (속성·사이트맵은 2026-12-12 등록 완료)
 
 ## 6. SNS 공유 (Chrome)
 - **스레드**(**@hwanghongseock 계정으로만** — 2026-12-12 원장님 지시. 작성 모달 상단 계정명이 hwanghongseock인지 먼저 확인하고, plenet2026 등 다른 계정이면 게시하지 말고 원장님께 계정 전환 요청): https://www.threads.com/ → 상단 작성칸 클릭 → 모달 입력창에 요약문 + 글 URL 입력 → 링크 미리보기가 붙으며 "게시" 버튼 위치가 아래로 이동하니 스크린샷으로 위치 재확인 후 클릭 → 프로필에서 게시 확인.
