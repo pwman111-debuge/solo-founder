@@ -29,11 +29,12 @@ description: 검진 해석 블로그(checkupdoctor.tistory.com)에 글 1편을 �
 - SNS 요약문도 같이 작성 (스레드용 300자 이내, 해시태그 3개).
 
 ## 3. 쿠팡파트너스 링크 (Chrome)
-1. 새 탭 → https://partners.coupang.com/#affiliate/ws/link  (상품 링크 메뉴)
-2. 검색창에 keywords.csv의 `coupang_query` 입력 → 검색.
-3. 상위 상품 중 평점·리뷰 많은 것 1개 선택 → "링크 생성" → 단축 URL(`https://link.coupang.com/a/...`) 복사(`get_page_text`/`read_page`로 읽기).
-4. 상품명·이미지 URL(`read_page` 또는 `javascript_tool`로 img src)을 함께 확보.
-5. 템플릿의 쿠팡 카드 자리 채움. 고지 문구는 하단 카드에만.
+(2026-12-12 검증된 방법)
+1. 새 탭 → `https://partners.coupang.com/#affiliate/ws/link/0/<검색어 URL인코딩>` 로 바로 이동하면 검색 결과가 뜬다 (검색어 = keywords.csv `coupang_query`). 로그인 화면이면 원장님께 요청.
+2. 상품 카드: `.product-item` (쿠팡랭킹순). 상위 3개 중 글 주제에 맞는 것 1개를 골라 `javascript_tool`로 `item.querySelector('.btn-generate-link').click()`.
+3. 링크생성 페이지로 이동함. URL 해시에 `product[title]`, `product[image]`, `product[salesPrice]`가 들어 있으니 `decodeURIComponent(location.hash)`로 상품명·이미지·가격 확보 (javascript_tool이 쿼리스트링 반환을 막으면 get_page_text 결과 상단 URL에서 읽기).
+4. `get_page_text`로 "단축 URL" 아래 `https://link.coupang.com/a/...` 읽기.
+5. 템플릿의 쿠팡 카드 자리 채움. 고지 문구는 하단 카드에만 (쿠팡 요구 문구: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.").
 
 ## 4. 자체 검수 후 바로 발행 (원장님 검수 없음 — 2026-12-12 원장님 결정)
 원장님은 완전 자동화를 원하며 발행·SNS 공유를 사전 승인했다. 묻지 말고 진행하되, 발행 전 아래를 스스로 점검한다:
