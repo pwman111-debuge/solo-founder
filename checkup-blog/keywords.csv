@@ -1,12 +1,12 @@
 keyword,group,coupang_query,used
 간수치 높으면 (AST ALT),간,밀크씨슬,True
 ALT 수치 60 70 의미,간,밀크씨슬,False
-감마지티피(GGT) 높은 이유,간,밀크씨슬,False
+감마지티피(GGT) 높은 이유,간,밀크씨슬,True
 간수치 정상범위,간,밀크씨슬,False
 빌리루빈 수치 높음,간,밀크씨슬,False
 알부민 수치 낮음,간,단백질 쉐이크,False
 LDL 콜레스테롤 160 약 먹어야 하나,지질,홍국,False
-LDL 콜레스테롤 정상수치,지질,오메가3,False
+LDL 콜레스테롤 정상수치,지질,오메가3,True
 중성지방 수치 높을 때,지질,오메가3,False
 HDL 콜레스테롤 낮음,지질,오메가3,False
 총콜레스테롤 240 의미,지질,홍국,False
