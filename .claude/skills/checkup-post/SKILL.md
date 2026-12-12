@@ -6,7 +6,7 @@ description: 검진 해석 블로그(checkupdoctor.tistory.com)에 글 1편을 �
 # 검진 해석 블로그 발행 (Claude in Chrome)
 
 대상: https://checkupdoctor.tistory.com (황원장의 검진 결과 해석실)
-작업 폴더(절대경로): `C:\Users\hwang\OneDrive\바탕 화면\1인창업\checkup-blog\` (keywords.csv, post_log.csv, template.html, drafts/) — 어느 폴더에서 실행하든 이 경로를 사용
+작업 폴더(절대경로): `C:\Users\hwang\OneDrive\바탕 화면\내과황원장\checkup-blog\` (keywords.csv, post_log.csv, template.html, drafts/) — 어느 폴더에서 실행하든 이 경로를 사용
 
 모든 브라우저 작업은 **Claude in Chrome**(`mcp__claude-in-chrome__*`)으로 한다. Python/Playwright 파이프라인(`tistory-automation/`)은 doctorhwang 전용이며 여기서 쓰지 않는다.
 
@@ -74,8 +74,16 @@ description: 검진 해석 블로그(checkupdoctor.tistory.com)에 글 1편을 �
 ## 7. 기록·마무리
 - `post_log.csv`에 한 줄 추가: date,keyword,title,post_url,coupang_url,threads(✓/✗),linkedin(✓/✗)
 - `keywords.csv` 해당 행 used=True.
-- 사용한 탭 닫기. `C:\Users\hwang\OneDrive\바탕 화면\1인창업` 에서 git commit → push (`solo-founder` repo).
+- 사용한 탭 닫기. `C:\Users\hwang\OneDrive\바탕 화면\내과황원장` 에서 git commit → push (`solo-founder` repo).
 - 황원장님께 발행 URL과 채널별 결과를 2~3줄로 보고 (발행 후 보고, 사전 확인 없음).
+
+## 8. 애드센스 승인 준비 (2026-12-13 착수)
+완료: 블로그 소개·개인정보처리방침(구글 쿠키 광고 고지 포함) 페이지 + 상단 메뉴 연결, 구글·네이버 서치콘솔 등록. 원본: `checkup-blog/pages/`.
+- 메뉴에 페이지를 걸 때는 "직접 입력" 금지(http://https// 로 깨짐) → 유형 드롭다운 **"페이지"** 선택.
+- 매 발행 후 post_log.csv 행 수를 세어 보고에 "애드센스 진행률 N/20" 한 줄 추가.
+- **신청 조건(모두 충족 시 원장님께 신청 제안)**: 공개 글 20편 이상 · 첫 글 후 4주 이상 경과 · 서치콘솔 색인된 페이지 10개 이상.
+- 신청 방법: doctorhwang과 같은 애드센스 계정(1인 1계정)에 사이트 추가. 티스토리 관리 > 수익 > 애드센스 연동(구글 로그인은 원장님) → 애드센스 '사이트'에 checkupdoctor.tistory.com 추가 → 심사 대기.
+- 심사 중에도 하루 1편 유지, 글 삭제·대량 발행 금지.
 
 ## 주의
 - 한국어 파일은 PowerShell Set-Content 금지 → Write/Edit 도구 사용.
