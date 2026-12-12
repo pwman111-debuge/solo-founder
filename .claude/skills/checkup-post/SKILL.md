@@ -35,9 +35,13 @@ description: 검진 해석 블로그(checkupdoctor.tistory.com)에 글 1편을 �
 4. 상품명·이미지 URL(`read_page` 또는 `javascript_tool`로 img src)을 함께 확보.
 5. 템플릿의 쿠팡 카드 자리 채움. 고지 문구는 하단 카드에만.
 
-## 4. 원장님 검수 (필수 — 생략 금지)
-- 초안 파일 경로, 제목, 핵심 요약, 쿠팡 상품명을 채팅에 보여주고 "발행할까요? 코멘트 추가할 내용 있으면 알려주세요"라고 묻는다.
-- 원장님 코멘트는 "진료실에서 자주 받는 질문" 섹션에 반영. 승인 받은 후에만 발행.
+## 4. 자체 검수 후 바로 발행 (원장님 검수 없음 — 2026-12-12 원장님 결정)
+원장님은 완전 자동화를 원하며 발행·SNS 공유를 사전 승인했다. 묻지 말고 진행하되, 발행 전 아래를 스스로 점검한다:
+- 표의 모든 기준치가 공식 출처와 일치하는가 (WebSearch로 재확인, 불확실하면 그 행 삭제)
+- 약 이름·용량·진단 단정 표현이 없는가 ("~일 수 있습니다", "진료로 확인" 형태 유지)
+- 쿠팡 고지 문구, 면책 문구, 쿠팡 링크 동작 여부
+- 제목에 키워드 포함, 본문 2,500자 이상
+하나라도 실패하면 고쳐서 재점검. 고칠 수 없으면 그 편은 발행하지 말고 보고.
 
 ## 5. 티스토리 발행 (Chrome)
 1. https://checkupdoctor.tistory.com/manage/newpost/ 로 이동. "이어서 작성" 팝업이 뜨면 새 글로 진행(취소).
@@ -61,7 +65,7 @@ description: 검진 해석 블로그(checkupdoctor.tistory.com)에 글 1편을 �
 - `post_log.csv`에 한 줄 추가: date,keyword,title,post_url,coupang_url,threads(✓/✗),linkedin(✓/✗)
 - `keywords.csv` 해당 행 used=True.
 - 사용한 탭 닫기. 1인창업 폴더 git commit → push (`solo-founder` repo).
-- 황원장님께 발행 URL과 채널별 결과를 2~3줄로 보고.
+- 황원장님께 발행 URL과 채널별 결과를 2~3줄로 보고 (발행 후 보고, 사전 확인 없음).
 
 ## 주의
 - 한국어 파일은 PowerShell Set-Content 금지 → Write/Edit 도구 사용.
