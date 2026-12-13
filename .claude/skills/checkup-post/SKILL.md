@@ -35,6 +35,7 @@ description: 검진 해석 블로그(checkupdoctor.tistory.com)에 글 1편을 �
 2. 상품 카드: `.product-item` (쿠팡랭킹순). 상위 3개 중 글 주제에 맞는 것 1개를 골라 `javascript_tool`로 `item.querySelector('.btn-generate-link').click()`.
 3. 링크생성 페이지로 이동함. URL 해시에 `product[title]`, `product[image]`, `product[salesPrice]`가 들어 있으니 `decodeURIComponent(location.hash)`로 상품명·이미지·가격 확보 (javascript_tool이 쿼리스트링 반환을 막으면 get_page_text 결과 상단 URL에서 읽기).
 4. `get_page_text`로 "단축 URL" 아래 `https://link.coupang.com/a/...` 읽기.
+   - 의료기기(혈당측정기·혈당계 등)는 검색 결과가 비어 나옴(2026-12-13) → 글 주제에 맞는 식품·생활용품으로 대체(예: 혈당→잡곡, 요산→대용량 물병).
 5. 템플릿의 쿠팡 카드 자리 채움. **고지 문구는 글 맨 위(필수, 쿠팡 예시 기준) + 하단 카드 위 두 곳** (쿠팡 요구 문구: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.").
 
 ## 4. 자체 검수 후 바로 발행 (원장님 검수 없음 — 2026-12-12 원장님 결정)
@@ -65,7 +66,7 @@ description: 검진 해석 블로그(checkupdoctor.tistory.com)에 글 1편을 �
 
 ## 6. SNS 공유 (Chrome)
 - **스레드**(**@hwanghongseock 계정으로만** — 2026-12-12 원장님 지시. 작성 모달 상단 계정명이 hwanghongseock인지 먼저 확인하고, plenet2026 등 다른 계정이면 게시하지 말고 원장님께 계정 전환 요청): https://www.threads.com/ → 상단 작성칸 클릭 → 모달 입력창에 요약문 + 글 URL 입력 → 링크 미리보기가 붙으며 "게시" 버튼 위치가 아래로 이동하니 스크린샷으로 위치 재확인 후 클릭 → 프로필에서 게시 확인.
-- **링크드인**: https://www.linkedin.com/feed/ → "글 올리기" → 모달의 "생각 나누기" 문구 위치를 **직접 클릭해야** 입력됨(포커스 없이 type하면 무시됨) → 요약문 + `🔗 글 URL` + 해시태그 → "게시물" → 하단 "올렸습니다" 토스트 확인.
+- **링크드인**: https://www.linkedin.com/feed/ → "글 올리기" → 모달의 "생각 나누기" 문구 위치를 **직접 클릭해야** 입력됨(포커스 없이 type하면 무시됨) → 요약문 + `🔗 글 URL` + 해시태그 → "게시물" → 하단 "올렸습니다" 토스트 확인. **토스트 뜨기 전에 다른 페이지로 이동하면 게시가 취소됨**(2026-12-13) → 6초 이상 대기 후 이동, 여러 편이면 마지막에 `/in/me/recent-activity/all/`에서 전부 올라갔는지 확인.
 - 게시 전 입력 내용 스크린샷 확인. 실패하면 해당 채널 ✗ 기록 후 계속.
 
 ## 6-1. 쿠팡 최종승인용 스크린샷 (새 사이트 첫 글일 때만)
