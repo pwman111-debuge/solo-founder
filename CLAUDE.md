@@ -18,7 +18,7 @@
 - **checkupdoctor.tistory.com** — 황원장의 검진 결과 해석실 (닉네임: 검진해석 황원장)
 - 검진·혈액검사 수치 구간별 해석, 오래 살아남는 글 위주. 하루 1편
 - **완전 자동화**: 원장님 검수 없이 자체 검수(기준치 출처 재확인) 후 바로 발행·SNS 공유, 발행 후 보고 (2026-12-12 결정)
-- 전 과정 Claude in Chrome으로 처리 → 스킬 `.claude/skills/checkup-post/SKILL.md`, 데이터 `checkup-blog/`
+- 전 과정 Claude in Chrome으로 처리 → 원본 스킬·데이터는 `바탕 화면\블로그` 폴더로 이전(2026-12-19): 스킬 `블로그/.claude/skills/checkup-post/SKILL.md`, 데이터 `블로그/checkup-blog/` (비공개 레포 checkup-blog)
 - 애드센스 미신청 (글 20~30편 후 신청), 쿠팡파트너스 링크는 파트너스 사이트에서 Chrome으로 생성
 - 증시키워드분석(stockkeyword) 블로그는 2026-12-12 폐쇄
 
