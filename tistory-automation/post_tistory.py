@@ -29,6 +29,7 @@ from modules.html_converter import convert_to_html
 from modules.tistory_poster import post_to_tistory
 from modules.threads_poster import post_to_threads
 from modules.linkedin_poster import post_to_linkedin
+from modules.facebook_poster import post_to_facebook
 from modules.logger import log_post
 
 POSTS_PER_RUN = 3
@@ -62,9 +63,11 @@ def run_once(index: int, total: int, keyword_override: str | None = None) -> dic
 
         threads_ok = post_to_threads(content["sns_summary"], post_url)
         linkedin_ok = post_to_linkedin(content["sns_summary"], post_url)
+        facebook_ok = post_to_facebook(content["sns_summary"], post_url)
         t_mark = "✓" if threads_ok else "✗"
         l_mark = "✓" if linkedin_ok else "✗"
-        print(f"  [5/6] Threads {t_mark}  LinkedIn {l_mark}")
+        f_mark = "✓" if facebook_ok else "✗"
+        print(f"  [5/6] Threads {t_mark}  LinkedIn {l_mark}  Facebook {f_mark}")
         print(f"  → {post_url}")
 
         log_post(kw["keyword"], content["title"], post_url, threads_ok, linkedin_ok)
