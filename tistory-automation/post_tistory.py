@@ -63,7 +63,7 @@ def run_once(index: int, total: int, keyword_override: str | None = None) -> dic
 
         threads_ok = post_to_threads(content["sns_summary"], post_url)
         linkedin_ok = post_to_linkedin(content["sns_summary"], post_url)
-        facebook_ok = post_to_facebook(content["sns_summary"], post_url)
+        facebook_ok = post_to_facebook(content["fb_teaser"], post_url)
         t_mark = "✓" if threads_ok else "✗"
         l_mark = "✓" if linkedin_ok else "✗"
         f_mark = "✓" if facebook_ok else "✗"
