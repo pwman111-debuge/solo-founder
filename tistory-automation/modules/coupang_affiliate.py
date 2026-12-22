@@ -12,6 +12,7 @@ import hashlib
 import hmac
 import json
 import os
+import re
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -27,8 +28,8 @@ CATEGORY_SEARCH_MAP: dict[str, str] = {
     "마그네슘": "마그네슘 영양제",
     "비타민C": "비타민C 영양제",
     "아연": "아연 영양제",
-    "칼슘": "칼슘 영양제",
-    "철분": "철분제",
+    "칼슘": "칼슘 마그네슘 비타민D",
+    "철분": "헴철",
     "엽산": "엽산 영양제",
     "비타민B12": "비타민B12",
     "코엔자임Q10": "코엔자임 Q10",
@@ -37,16 +38,33 @@ CATEGORY_SEARCH_MAP: dict[str, str] = {
     "글루타치온": "글루타치온",
     "밀크씨슬": "밀크씨슬",
     "종합비타민": "종합비타민",
-    "혈압계": "가정용 혈압계",
-    "혈당계": "혈당측정기",
+    "혈압계": "혈압 수첩",
+    "혈당계": "혈당 수첩",
     "홍국": "홍국 영양제",
     "베르베린": "베르베린",
     "강황": "강황 커큐민",
     "비오틴": "비오틴",
     "크레아틴": "크레아틴",
+    "아르기닌": "아르기닌 영양제",
 }
 
-FALLBACK_QUERY = "종합비타민"
+# 쿠팡 검색 API는 일부 검색어에 무관한 인기 상품(물티슈·건전지 등)을 반환하므로 상품명으로 거른다
+CATEGORY_NAME_TOKENS: dict[str, list[str]] = {
+    "비타민C": ["비타민c", "비타c"],
+    "비타민B12": ["b12"],
+    "코엔자임Q10": ["코엔자임", "코큐"],
+    "유산균": ["유산균", "바이오틱"],
+    "글루타치온": ["글루타치온", "글루타티온"],
+    "종합비타민": ["종합비타민", "멀티비타민"],
+    "혈압계": ["혈압"],
+    "혈당계": ["혈당", "당뇨"],
+    "홍국": ["홍국", "레드이스트"],
+    "강황": ["강황", "커큐민"],
+    "철분": ["철분", "헴철"],
+}
+
+FALLBACK_CATEGORIES = ["종합비타민", "오메가3"]
+SEARCH_LIMIT = 10
 
 
 def get_search_query(category: str) -> str:
@@ -141,25 +159,30 @@ def _convert_to_deeplink(coupang_urls: list[str]) -> list[str]:
     return [item.get("shortenUrl", "") for item in items]
 
 
-def fetch_products_for_category(category: str, limit: int = 2) -> list[dict]:
-    """카테고리명으로 쿠팡 상품 limit개 반환. 검색 결과 없으면 폴백 검색어로 재시도."""
-    query = get_search_query(category)
-    items = search_products(query, limit=max(limit, 5))
-    if not items and FALLBACK_QUERY != query:
-        print(f"  [쿠팡] '{query}' 결과 없음 → fallback '{FALLBACK_QUERY}' 시도")
-        items = search_products(FALLBACK_QUERY, limit=max(limit, 5))
+def _is_relevant(product_name: str, category: str) -> bool:
+    normalized = re.sub(r"[\s\-]", "", product_name).lower()
+    tokens = CATEGORY_NAME_TOKENS.get(category, [re.sub(r"\s", "", category).lower()])
+    return any(token in normalized for token in tokens)
 
-    picked: list[dict] = []
-    seen_urls: set[str] = set()
-    for it in items:
-        url = it.get("affiliate_url", "")
-        if not url or url in seen_urls:
-            continue
-        picked.append(it)
-        seen_urls.add(url)
-        if len(picked) >= limit:
-            break
-    return picked
+
+def fetch_products_for_category(category: str, limit: int = 2) -> list[dict]:
+    """카테고리와 관련된 쿠팡 상품 limit개 반환. 관련 상품이 없으면 폴백 카테고리로 재시도."""
+    for candidate in dict.fromkeys([category, *FALLBACK_CATEGORIES]):
+        picked: list[dict] = []
+        seen_urls: set[str] = set()
+        for item in search_products(get_search_query(candidate), limit=SEARCH_LIMIT):
+            url = item.get("affiliate_url", "")
+            if not url or url in seen_urls or not _is_relevant(item["product_name"], candidate):
+                continue
+            picked.append(item)
+            seen_urls.add(url)
+            if len(picked) >= limit:
+                return picked
+        if picked:
+            return picked
+        print(f"  [쿠팡] '{candidate}' 관련 상품 없음 → 다음 후보 시도")
+    print("  [쿠팡] 경고: 관련 상품을 찾지 못해 광고 없이 발행됩니다")
+    return []
 
 
 if __name__ == "__main__":

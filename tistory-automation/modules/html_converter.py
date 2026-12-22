@@ -1,13 +1,14 @@
 import os
 import sys
 import html
+import re
 from pathlib import Path
 from markdown_it import MarkdownIt
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from modules.coupang_affiliate import fetch_products_for_category
 
-md = MarkdownIt()
+md = MarkdownIt().enable("table")
 
 COUPANG_ENABLED = os.environ.get("COUPANG_ENABLED", "False").lower() == "true"
 
@@ -24,6 +25,8 @@ DISCLAIMER_STYLE = (
     "font-size:12px;color:#999;border-top:1px solid #eee;"
     "margin-top:48px;padding-top:12px;"
 )
+TABLE_STYLE = "width:100%;border-collapse:collapse;margin:20px 0;font-size:15px;"
+CELL_STYLE = "border:1px solid #ddd;padding:10px 12px;text-align:left;"
 COUPANG_TOP_NOTICE_STYLE = (
     "font-size:14px;font-weight:bold;color:#c0392b;"
     "background:#fff3cd;border:1px solid #f0ad4e;border-radius:4px;"
@@ -32,7 +35,7 @@ COUPANG_TOP_NOTICE_STYLE = (
 
 
 def convert_to_html(markdown_text: str, coupang_items_meta: list | None) -> str:
-    body_html = md.render(markdown_text)
+    body_html = _render_markdown(markdown_text)
     body_html = _style_summary_box(body_html)
 
     coupang_top = ""
@@ -67,6 +70,14 @@ def convert_to_html(markdown_text: str, coupang_items_meta: list | None) -> str:
         f"{disclaimer}"
         "</div>"
     )
+
+
+def _render_markdown(markdown_text: str) -> str:
+    # CommonMark는 '**용어(설명)**일'처럼 괄호·따옴표 뒤에 한글이 붙으면 굵게 처리하지 못한다
+    bold_fixed = re.sub(r"\*\*(?=\S)([^*\n]+?)(?<=\S)\*\*", r"<strong>\1</strong>", markdown_text)
+    rendered = md.render(bold_fixed)
+    rendered = rendered.replace("<table>", f'<table style="{TABLE_STYLE}">')
+    return re.sub(r"<(th|td)>", rf'<\1 style="{CELL_STYLE}">', rendered)
 
 
 def _style_summary_box(html: str) -> str:
