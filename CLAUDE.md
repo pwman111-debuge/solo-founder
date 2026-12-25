@@ -47,6 +47,15 @@
 - 황원장님 일일 투자 시간: **5~8분** (트리거 + 검수)
 - 콘텐츠 검수 필수 — 의사 검수가 신뢰도 핵심
 
+## 발행 후 구글 색인 요청 (필수)
+
+doctorhwang 글을 발행하면 보고 전에 반드시 색인 요청까지 마친다.
+
+1. `python tistory-automation/gsc_index.py` → 대기 목록 확인 (`run.bat`으로 직접 발행한 글도 포함됨)
+2. Claude in Chrome으로 서치콘솔 `doctorhwang.tistory.com` 속성에서 URL마다 URL 검사 → 색인 생성 요청 (이미 등록된 글은 요청 생략)
+3. `python tistory-automation/gsc_index.py --record <URL> requested|indexed|failed` 로 결과 기록
+4. 발행 보고에 색인 결과를 함께 적는다. 일일 한도(약 10건)에 걸리면 남은 URL을 명시하고 다음 작업 때 이어서 요청
+
 ---
 
 # 기술 스택
