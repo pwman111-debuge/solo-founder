@@ -51,9 +51,9 @@
 
 doctorhwang 글을 발행하면 보고 전에 반드시 색인 요청까지 마친다.
 
-1. `python tistory-automation/gsc_index.py` → 대기 목록 확인 (`run.bat`으로 직접 발행한 글도 포함됨)
+1. `python tistory-automation/gsc_index.py` → 대기 목록 확인 (RSS 기준이라 `run.bat`·다른 PC에서 발행한 글도 포함됨. 출력된 `/entry/` 주소를 그대로 사용, 숫자 주소는 canonical이 아니므로 금지)
 2. Claude in Chrome으로 서치콘솔 `doctorhwang.tistory.com` 속성에서 URL마다 URL 검사 → 색인 생성 요청 (이미 등록된 글은 요청 생략)
-3. `python tistory-automation/gsc_index.py --record <URL> requested|indexed|failed` 로 결과 기록
+3. `python tistory-automation/gsc_index.py --record <URL> requested|indexed|failed` 로 결과 기록 (`config/gsc_index.csv`) → 커밋·push
 4. 발행 보고에 색인 결과를 함께 적는다. 일일 한도(약 10건)에 걸리면 남은 URL을 명시하고 다음 작업 때 이어서 요청
 
 ---

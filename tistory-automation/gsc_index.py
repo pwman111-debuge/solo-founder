@@ -1,14 +1,17 @@
 import argparse
 import csv
+import html
 import sys
+import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-LOGS_DIR = Path(__file__).parent / "logs"
-POST_LOG = LOGS_DIR / "post_log.csv"
-INDEX_LOG = LOGS_DIR / "gsc_index.csv"
+RSS_URL = "https://doctorhwang.tistory.com/rss"
+INDEX_LOG = Path(__file__).parent / "config" / "gsc_index.csv"
 FIELDS = ["date", "post_url", "status"]
 STATUSES = ["requested", "indexed", "failed"]
 DONE_STATUSES = {"requested", "indexed"}
@@ -22,12 +25,26 @@ def read_rows(path: Path) -> list[dict]:
         return list(csv.DictReader(f))
 
 
+def published_posts() -> list[dict]:
+    with urllib.request.urlopen(RSS_URL, timeout=20) as response:
+        root = ET.fromstring(response.read())
+    return [
+        {
+            "date": parsedate_to_datetime(item.findtext("pubDate")).strftime("%Y-%m-%d"),
+            "title": html.unescape(item.findtext("title")),
+            "post_url": item.findtext("link"),
+        }
+        for item in root.iter("item")
+    ]
+
+
 def pending_posts() -> list[dict]:
     done = {row["post_url"] for row in read_rows(INDEX_LOG) if row["status"] in DONE_STATUSES}
-    return [
-        row for row in read_rows(POST_LOG)
-        if row["date"] >= START_DATE and row["post_url"] not in done
+    posts = [
+        post for post in published_posts()
+        if post["date"] >= START_DATE and post["post_url"] not in done
     ]
+    return sorted(posts, key=lambda post: post["date"])
 
 
 def record(post_url: str, status: str) -> None:
@@ -59,7 +76,7 @@ def main():
     posts = pending_posts()
     print(f"색인 요청 대기: {len(posts)}건")
     for post in posts:
-        print(f"  {post['post_url']}  {post['title']}")
+        print(f"  [{post['date']}] {post['title']}\n    {post['post_url']}")
 
 
 if __name__ == "__main__":
