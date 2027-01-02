@@ -154,10 +154,10 @@ keyword,category,search_vol,used
 동상 증상,질환,940,True
 가래 원인,증상,930,True
 일산화탄소 중독 증상,질환,920,True
-오한 원인,증상,910,False
+오한 원인,증상,910,True
 심부전 증상,질환,900,True
 심방세동 증상,질환,890,True
-위궤양 증상,질환,880,False
+위궤양 증상,질환,880,True
 십이지장궤양 증상,질환,870,False
 황달 증상,증상,860,False
 혈변 원인,증상,850,False
